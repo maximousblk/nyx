@@ -34,7 +34,7 @@ in
       defaultThinkingLevel = "low";
       enabledModels = [
         "openai-codex/gpt-6-luna"
-        "openai-codex/gpt-6-sol"
+        "openai-codex/gpt-6.2-sol"
 
         "opencode-go/deepseek-v4-flash"
 
