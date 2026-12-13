@@ -292,9 +292,13 @@ Use this balancing test for every proposed split:
 
 ## Commit ordering
 
-- List small, low-impact, self-contained commits first when their position does not affect correctness. After approval, land them in that order before starting the larger changes.
-- Put real prerequisites before their consumers. Keep required lockfile changes, generated artifacts, and coupled edits together so each intermediate commit remains usable.
-- Use the latest valid position for large or consequential changes that build on earlier commits. Only move them earlier when a later commit needs them; size or a shared file alone does not establish a dependency.
+Order commits by their place in the dependency graph. A commit depends on another when it needs that commit to evaluate, build, or behave as described. Sharing a file or being large does not create a dependency.
+
+1. **Independent commits first.** Commits with no dependencies and no dependents land first, starting with the least consequential.
+2. **Foundations next.** Commits that more commits depend on than they depend on come next.
+3. **Consumers last.** Commits with more dependencies than dependents come last; the commit with the most dependencies lands at the end.
+
+Within these tiers, every prerequisite still precedes its consumers. Keep required lockfile changes, generated artifacts, and coupled edits together so each intermediate commit remains usable.
 
 ## Planning requirements
 
@@ -330,7 +334,7 @@ Requirements for the plan:
 - Explicitly mention when a file must be split by hunk.
 - For each commit changing `flake.lock`, note that its message will include the native lockfile diff attachment described in section 2.6.
 - If there is any judgment call about whether to group or split, say so briefly.
-- List commits in execution order and briefly explain any dependency that overrides the small, self-contained changes first rule.
+- List commits in execution order. For each commit, give its tier and name the planned commits it depends on and those that depend on it.
 - If a broader scope was considered and rejected, prefer the narrower one and do not surface the broad one unless the user asks.
 
 Then stop.
