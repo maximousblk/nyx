@@ -205,4 +205,6 @@
   windowsFiles."C:/Users/ashwin_y/AppData/Roaming/Zed/settings.json".source =
     config.home-manager.users.${config.wsl.defaultUser}.xdg.configFile."zed/settings.json".source;
 
+  windowsFiles."C:/Users/ashwin_y/AppData/Roaming/rex/init.lua".source = ./rex.lua;
+
 }
