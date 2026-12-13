@@ -400,7 +400,7 @@ in
               startup.changelogMode = "summary";
               update.auto = false;
               doubleEscapeAction = "tree";
-              composer.shape = "pi";
+              composer.shape = "claude";
               composer.recallClearedDrafts = true;
               composer.predictionAlternatives = true;
               composer.predictions = true;
