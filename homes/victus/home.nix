@@ -121,6 +121,7 @@
     rar
     rose-pine-icon-theme
     sqlite
+    tailcat
     tmux
     tree
     uxplay
