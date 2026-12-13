@@ -67,6 +67,7 @@
     sops
     ssh-to-age
     strace
+    tailcat
     terragrunt
     tmux
     trufflehog
