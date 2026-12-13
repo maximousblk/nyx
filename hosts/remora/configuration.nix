@@ -103,8 +103,11 @@
     };
   };
 
+  programs.fish.enable = true;
+
   users.users.${config.wsl.defaultUser} = {
     isNormalUser = true;
+    shell = config.programs.fish.package;
     extraGroups = [
       "wheel"
       "docker"
