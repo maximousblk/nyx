@@ -169,7 +169,8 @@
       })
     ];
   };
-  windowsFiles."/mnt/c/Users/ashwin_y/.wslconfig".text = pkgs.writeText "wslconfig" (
+
+  windowsFiles."C:/Users/ashwin_y/.wslconfig".source = pkgs.writeText "wslconfig" (
     lib.generators.toINI { } {
       wsl2 = {
         kernel = ''C:\\Users\\ashwin_y\\.wsl\\bzImage-x64v3'';
@@ -188,7 +189,7 @@
     }
   );
 
-  windowsFiles."/mnt/c/Users/ashwin_y/.wslgconfig".text = pkgs.writeText "wslgconfig" (
+  windowsFiles."C:/Users/ashwin_y/.wslgconfig".source = pkgs.writeText "wslgconfig" (
     lib.generators.toINI { } {
       "system-distro-env" = {
         WESTON_RDP_FRACTIONAL_HI_DPI_SCALING = true;
@@ -198,7 +199,7 @@
     }
   );
 
-  windowsFiles."/mnt/c/Users/ashwin_y/AppData/Roaming/Zed/settings.json".text =
+  windowsFiles."C:/Users/ashwin_y/AppData/Roaming/Zed/settings.json".source =
     config.home-manager.users.${config.wsl.defaultUser}.xdg.configFile."zed/settings.json".source;
 
 }
