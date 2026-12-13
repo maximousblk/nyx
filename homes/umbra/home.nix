@@ -2,6 +2,7 @@
   lib,
   pkgs,
   modx,
+  inputs,
   config,
   umbra,
   ...
@@ -12,6 +13,7 @@
     ./zeditor.nix
     ./git.nix
 
+    inputs.rex.homeManagerModules.default
     modx.hm.clanker
   ];
 
@@ -28,6 +30,16 @@
       omp-auth.enable = true;
       ollama.enable = true;
     };
+
+    services.rex.enable = true;
+    services.rex.extraListen = [ "127.0.0.1:7297" ];
+    services.rex.allowAnonymous = true;
+    # Go listens with MPTCP by default. WSL mirrored networking routes 127.0.0.1 through Windows,
+    # which refuses connections to an MPTCP listener on a fixed port.
+    # https://github.com/microsoft/WSL/blob/fb8844bccaba73cf7c2f94c86c0186cee5fdb5e1/src/linux/init/GnsPortTracker.cpp#L619-L628
+    services.rex.environment.GODEBUG = "multipathtcp=0";
+    programs.rex.sshGuard = false;
+    programs.rex.config = ./rex.lua;
 
     programs.mcp = {
       enable = true;

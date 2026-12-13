@@ -1001,6 +1001,23 @@
         "type": "github"
       }
     },
+    "rex": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796935506,
+        "narHash": "sha256-M6RANj+VTNUV5P/5BIFDahdx171w+xE950YdiRdEGyg=",
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.0.2-preview.3.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/preview.tar.gz"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
@@ -1033,6 +1050,7 @@
         "pi-pocket": "pi-pocket",
         "pinecone": "pinecone",
         "quadlet-nix": "quadlet-nix",
+        "rex": "rex",
         "ssh-keys-maximousblk": "ssh-keys-maximousblk",
         "systems": "systems",
         "treefmt-nix": "treefmt-nix_2",
